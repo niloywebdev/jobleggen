@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Disclaimer Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Site Navigation -->
+  <header class="bg-white/90 backdrop-blur border-b sticky top-0 z-50">
+    <nav class="max-w-5xl mx-auto px-3 sm:px-4">
+      <div class="flex items-center justify-between h-14">
+        <a href="index.html" class="text-sm sm:text-base font-semibold text-indigo-700">JobLeg Tools</a>
+        <div class="flex items-center gap-2 sm:gap-3 text-sm overflow-x-auto whitespace-nowrap">
+          <a aria-current="page" href="index.html" class="px-3 py-1.5 rounded-md text-indigo-700 bg-indigo-50">Disclaimer</a>
+          <a href="aboutgen.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">About</a>
+          <a href="contactgen.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">Contact</a>
+          <a href="ppgen.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">Privacy Policy</a>
+          <a href="tosgen.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">Terms</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="bg-white shadow-xl rounded-2xl p-4 sm:p-6 w-full max-w-3xl mx-auto mt-6">
+    <h1 class="text-2xl sm:text-3xl font-semibold mb-4 text-center text-indigo-700">Disclaimer Generator</h1>
+    
+    <!-- Responsive Input Section -->
+    <div class="flex flex-col sm:flex-row gap-2 mb-4">
+      <input id="siteInput" type="text" placeholder="Enter your site URL (e.g., puqrea.online)"
+        class="flex-1 border rounded-lg px-3 py-2 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full">
+      <button id="genBtn"
+        class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 active:scale-95 transition text-sm sm:text-base whitespace-nowrap w-full sm:w-auto"
+      >Generate</button>
+    </div>
+
+    <!-- Responsive Output -->
+    <div id="output" class="hidden border rounded-lg p-3 sm:p-4 bg-gray-50 mb-3 whitespace-pre-wrap text-gray-800 text-sm sm:text-base max-h-64 sm:max-h-96 overflow-y-auto"></div>
+
+    <!-- Responsive Action Buttons -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+      <button id="copyBtn"
+        class="hidden bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 active:scale-95 transition text-sm sm:text-base w-full sm:w-auto"
+      >Copy</button>
+      <button id="regenBtn"
+        class="hidden bg-slate-700 text-white px-4 py-2 rounded-lg hover:bg-slate-800 active:scale-95 transition text-sm sm:text-base w-full sm:w-auto"
+      >Regenerate</button>
+    </div>
+  </div>
+
+  <!-- Responsive Toast -->
+  <div id="toast"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 px-3 py-2 sm:px-4 sm:py-2 rounded-lg text-white bg-black/80 opacity-0 pointer-events-none transition-opacity text-sm sm:text-base max-w-xs sm:max-w-none text-center"></div>
+
+  <script>
+    const templates = [
+`Disclaimer
+All the jobs posted on SITE_URL are collected from open and public sources such as company websites, official career pages, and trusted job portals. We do not create or control these jobs ourselves. Our main goal is to make it easier for our visitors to discover job opportunities.
+
+We always try our best to include important details such as closing dates, job types, and direct apply links. However, we cannot guarantee that every job listed on our site is 100% safe, accurate, or still open.
+
+🚨 Important Warning:
+If at any time during the job application process a person or company asks you to send money, please do not send any payment. This is a scam. We will never ask you for money, and we are not responsible for any scams or losses.
+
+Please do your own research, carefully review the company, and verify the job posting before applying. SITE_URL should only be used as a platform to explore opportunities safely.`,
+
+`Disclaimer
+SITE_URL is a job-sharing platform where we collect and display job opportunities from public sources including company websites, career pages, and job boards. We do not create these jobs and we are not the employers.
+
+Although we try to share clear information such as job type, deadline, and official application links, we cannot promise that every job is 100% correct, up-to-date, or safe.
+
+🚨 Be Careful of Scams:
+If a company or person asks you to pay money, do not send it. That is a scam. SITE_URL never asks users for payment. We are not responsible for losses outside our site.
+
+Please check every job carefully, research the company, and apply safely.`,
+
+`Disclaimer
+The job posts on SITE_URL are gathered from public sources such as company career pages and online job boards. We are not the creators of these jobs, and we do not hire people directly.
+
+While we try to provide accurate details like deadlines and application links, we cannot guarantee every job is safe, updated, or still open.
+
+🚨 Important Safety Note:
+If you are asked to pay money to apply for a job, please understand that this is a scam. SITE_URL never charges money and is not responsible for fraud or scams outside our platform.
+
+Always research the company, protect your data, and apply carefully.`,
+
+`Disclaimer
+All jobs listed on SITE_URL are collected from public sources like official company websites and job portals. We do not create or own these job offers. We only share them to help people discover career opportunities.
+
+We try to provide full details like application links and deadlines, but we cannot guarantee that each job is accurate, safe, or still open.
+
+🚨 Warning About Fraud:
+If someone asks you to pay money for a job, stop immediately. That is a scam. SITE_URL never asks for money and is not responsible for scams or losses.
+
+Always research before applying and protect your personal information.`,
+
+`Disclaimer
+SITE_URL is a job listing site where we share career opportunities from public sources, including company websites and online job boards. We are not the creators of these postings and do not employ people directly.
+
+We include details such as job deadlines and apply links, but we cannot guarantee every job is accurate or safe. Some jobs may already be closed or changed.
+
+🚨 Scam Alert:
+If anyone asks you to send money to apply, it is a scam. SITE_URL will never ask for payment. We are not responsible for scams or fraud outside our platform.
+
+Please research carefully, protect your information, and use SITE_URL only as a tool to explore jobs safely.`
+];
+
+    // Shuffle helper
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // Cycle through all 5 versions before repeating
+    let queue = shuffle(templates);
+
+    function getNextTemplate() {
+      if (queue.length === 0) queue = shuffle(templates);
+      return queue.shift();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 1200);
+    }
+
+    function generate(site) {
+      const tpl = getNextTemplate();
+      return tpl.replace(/SITE_URL/g, site);
+    }
+
+    function onGenerateClick() {
+      const site = document.getElementById('siteInput').value.trim();
+      const output = document.getElementById('output');
+      const copyBtn = document.getElementById('copyBtn');
+      const regenBtn = document.getElementById('regenBtn');
+
+      if (!site) {
+        showToast('Please enter your site URL.');
+        return;
+      }
+
+      const text = generate(site);
+      output.textContent = text;
+      output.classList.remove('hidden');
+      copyBtn.classList.remove('hidden');
+      regenBtn.classList.remove('hidden');
+    }
+
+    async function copyDisclaimer() {
+      const output = document.getElementById('output');
+      const text = output.textContent.trim();
+      if (!text) return;
+
+      // Try modern Clipboard API first (requires HTTPS or localhost)
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Copied!');
+        return;
+      } catch (e) {
+        // Fallback for older browsers / non-HTTPS
+      }
+
+      // Fallback: temporary textarea + execCommand
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (e) {
+        copied = false;
+      }
+      document.body.removeChild(ta);
+
+      showToast(copied ? 'Copied!' : 'Press Ctrl+C to copy');
+    }
+
+    // Hook up buttons
+    document.getElementById('genBtn').addEventListener('click', onGenerateClick);
+    document.getElementById('regenBtn').addEventListener('click', onGenerateClick);
+    document.getElementById('copyBtn').addEventListener('click', copyDisclaimer);
+
+    // Handle Enter key in input field
+    document.getElementById('siteInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        onGenerateClick();
+      }
+    });
+  </script>
+</body>
+</html>

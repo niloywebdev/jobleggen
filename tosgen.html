@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Terms of Service Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Site Navigation -->
+  <header class="bg-white/90 backdrop-blur border-b sticky top-0 z-50">
+    <nav class="max-w-5xl mx-auto px-3 sm:px-4">
+      <div class="flex items-center justify-between h-14">
+        <a href="index.html" class="text-sm sm:text-base font-semibold text-indigo-700">JobLeg Tools</a>
+        <div class="flex items-center gap-2 sm:gap-3 text-sm overflow-x-auto whitespace-nowrap">
+          <a href="index.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">Disclaimer</a>
+          <a href="aboutgen.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">About</a>
+          <a href="contactgen.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">Contact</a>
+          <a href="ppgen.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">Privacy Policy</a>
+          <a aria-current="page" href="tosgen.html" class="px-3 py-1.5 rounded-md text-indigo-700 bg-indigo-50">Terms</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="p-6">
+  <div class="max-w-4xl mx-auto bg-white shadow-md rounded-lg p-6">
+    <h1 class="text-2xl font-semibold mb-4 text-indigo-700">Terms of Service Generator</h1>
+
+    <p class="text-sm text-gray-600 mb-6">Enter your site URL (example: <code>codepen.io</code>) and support email, then click <strong>Generate</strong> to produce Terms of Service based on your template.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      <label class="block">
+        <div class="text-xs text-gray-500">Site URL</div>
+        <input id="site" type="text" placeholder="example: codepen.io" class="mt-1 w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </label>
+
+      <label class="block">
+        <div class="text-xs text-gray-500">Support Email</div>
+        <input id="email" type="email" placeholder="support@example.com" class="mt-1 w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </label>
+
+      <label class="block">
+        <div class="text-xs text-gray-500">Last updated</div>
+        <input id="date" type="date" class="mt-1 w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </label>
+    </div>
+
+    <div class="flex gap-2 mb-6">
+      <button id="generate" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">Generate</button>
+      <button id="copy" class="px-4 py-2 bg-slate-700 text-white rounded hover:bg-slate-800">Copy</button>
+      <button id="download" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">Download .txt</button>
+      <button id="clear" class="px-4 py-2 bg-gray-200 text-gray-800 rounded">Clear</button>
+      
+      
+      
+                <a target="_blank" href="https://codepen.io/codeingniloy/pen/RNWBGRY" class="px-4 py-2 bg-gray-200 text-gray-800 rounded">Back To Main</a>
+      
+      
+      
+      
+    </div>
+
+    <div class="mb-4">
+      <div class="text-sm text-gray-500 mb-2">Generated Terms of Service (editable):</div>
+      <textarea id="output" rows="20" class="w-full border rounded p-3 font-mono text-sm min-h-[50vh] sm:min-h-[60vh]"></textarea>
+    </div>
+
+    <div class="text-sm text-gray-500">Preview:</div>
+    <div id="preview" class="prose max-w-none border rounded p-4 mt-2 bg-gray-50"></div>
+  </div>
+  </main>
+  <script>
+    const template = `Terms of Service\n\nWelcome to {{SITE}}. By accessing or using our website, you agree to follow and be bound by these Terms of Service. Please read them carefully before using our site.\n\n1. Use of Our Website\n\nYou must be at least 13 years old to use our website.\n\nYou agree to use the site only for lawful purposes.\n\nYou may not attempt to harm, disrupt, or misuse the website in any way.\n\n2. Job Listings and Content\n\nWe provide information and job postings related to the crypto and blockchain industry.\n\nWhile we try to keep all information accurate and up-to-date, we cannot guarantee the completeness, reliability, or accuracy of the job listings or content.\n\nYou should always verify details directly with the company or recruiter before applying.\n\n3. No Guarantee of Employment\n\n{{SITE}} is not a recruiter or employer.\n\nWe only share job postings for informational purposes.\n\nApplying for a job does not guarantee employment. All hiring decisions are made by the respective employers.\n\n4. Third-Party Links\n\nOur website may contain links to third-party websites.\n\nWe are not responsible for the content, accuracy, or practices of these websites.\n\nUse third-party sites at your own risk.\n\n5. Google AdSense and Advertising\n\nWe display ads on our site through Google AdSense and other partners.\n\nAds shown are based on your interests and browsing behavior.\n\nFor more details, see our Privacy Policy.\n\n6. Limitation of Liability\n\nWe are not responsible for any loss, damage, or issues arising from using our website or applying for jobs through our site.\n\nAll information is provided on an “as-is” basis without any warranties.\n\n7. Changes to Terms\n\nWe may update these Terms of Service from time to time. Changes will be posted on this page, and continued use of the website means you accept the updated terms.\n\n8. Contact Us\n\nIf you have any questions about these Terms of Service, you can contact us at:\n📧 {{EMAIL}}\n\nLast Updated: {{DATE}}`;
+
+    const variants = [
+      'By continuing to use our website after updates, you confirm your acceptance of the new terms.',
+      'Changes may take effect immediately once posted. Please review our Terms regularly.',
+      'It is your responsibility to check this page for updates to the Terms of Service.'
+    ];
+
+    const el = id => document.getElementById(id);
+
+    (function setToday(){
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth()+1).padStart(2,'0');
+      const dd = String(d.getDate()).padStart(2,'0');
+      el('date').value = `${yyyy}-${mm}-${dd}`;
+    })();
+
+    function buildTOS(site, email, date){
+      const variant = variants[Math.floor(Math.random()*variants.length)];
+      return template.replace(/{{SITE}}/g, site || 'YourWebsite.com')
+                     .replace(/{{EMAIL}}/g, email || 'support@example.com')
+                     .replace(/{{DATE}}/g, date || 'Unknown') + "\n\n" + variant;
+    }
+
+    el('generate').addEventListener('click', ()=>{
+      const site = el('site').value.trim();
+      const email = el('email').value.trim();
+      const date = el('date').value ? new Date(el('date').value).toLocaleDateString() : new Date().toLocaleDateString();
+
+      if(!site){
+        alert('Please enter your site URL (e.g. codepen.io)');
+        el('site').focus();
+        return;
+      }
+
+      const tos = buildTOS(site, email || 'support@'+(site.replace(/https?:\/\//,'').replace(/\/.*/,'')), date);
+      el('output').value = tos;
+      el('preview').innerText = tos;
+    });
+
+    el('copy').addEventListener('click', async ()=>{
+      const txt = el('output').value;
+      if(!txt){ alert('Nothing to copy — generate first.'); return; }
+      try{
+        await navigator.clipboard.writeText(txt);
+        alert('Terms of Service copied to clipboard!');
+      }catch(e){
+        el('output').select();
+        document.execCommand('copy');
+        alert('Copied (fallback).');
+      }
+    });
+
+    el('download').addEventListener('click', ()=>{
+      const txt = el('output').value;
+      if(!txt){ alert('Nothing to download — generate first.'); return; }
+      const blob = new Blob([txt], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'terms-of-service.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    el('clear').addEventListener('click', ()=>{
+      el('output').value = '';
+      el('preview').innerText = '';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Privacy Policy Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Site Navigation -->
+  <header class="bg-white/90 backdrop-blur border-b sticky top-0 z-50">
+    <nav class="max-w-5xl mx-auto px-3 sm:px-4">
+      <div class="flex items-center justify-between h-14">
+        <a href="index.html" class="text-sm sm:text-base font-semibold text-indigo-700">JobLeg Tools</a>
+        <div class="flex items-center gap-2 sm:gap-3 text-sm overflow-x-auto whitespace-nowrap">
+          <a href="index.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">Disclaimer</a>
+          <a href="aboutgen.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">About</a>
+          <a href="contactgen.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">Contact</a>
+          <a aria-current="page" href="ppgen.html" class="px-3 py-1.5 rounded-md text-indigo-700 bg-indigo-50">Privacy Policy</a>
+          <a href="tosgen.html" class="px-3 py-1.5 rounded-md text-gray-600 hover:text-indigo-700 hover:bg-indigo-50">Terms</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="p-6">
+  <div class="max-w-4xl mx-auto bg-white shadow-md rounded-lg p-6">
+    <h1 class="text-2xl font-semibold mb-4 text-indigo-700">Privacy Policy Generator</h1>
+
+    <p class="text-sm text-gray-600 mb-6">Type your site URL (example: <code>codepen.io</code>) and contact email, then click <strong>Generate</strong> to produce a ready-to-use Privacy Policy based on your template.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+      <label class="block">
+        <div class="text-xs text-gray-500">Site URL</div>
+        <input id="site" type="text" placeholder="example: codepen.io" class="mt-1 w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </label>
+
+      <label class="block">
+        <div class="text-xs text-gray-500">Contact Email</div>
+        <input id="email" type="email" placeholder="contact@example.com" class="mt-1 w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </label>
+
+      <label class="block">
+        <div class="text-xs text-gray-500">Last updated</div>
+        <input id="date" type="date" class="mt-1 w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </label>
+    </div>
+
+    <div class="flex gap-2 mb-6">
+      <button id="generate" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">Generate</button>
+      <button id="copy" class="px-4 py-2 bg-slate-700 text-white rounded hover:bg-slate-800">Copy</button>
+      <button id="download" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700">Download .txt</button>
+      <button id="clear" class="px-4 py-2 bg-gray-200 text-gray-800 rounded">Clear</button>
+      
+      
+            <a target="_blank" href="https://codepen.io/codeingniloy/pen/RNWBGRY" class="px-4 py-2 bg-gray-200 text-gray-800 rounded">Back To Main</a>
+      
+      
+    </div>
+
+    <div class="mb-4">
+      <div class="text-sm text-gray-500 mb-2">Generated Privacy Policy (editable):</div>
+      <textarea id="output" rows="18" class="w-full border rounded p-3 font-mono text-sm min-h-[50vh] sm:min-h-[60vh]"></textarea>
+    </div>
+
+    <div class="text-sm text-gray-500">Preview:</div>
+    <div id="preview" class="prose max-w-none border rounded p-4 mt-2 bg-gray-50"></div>
+  </div>
+  </main>
+  <script>
+    // Template with placeholders: {{SITE}}, {{EMAIL}}, {{DATE}}
+    const template = `Privacy Policy\nAt {{SITE}}, the privacy of our visitors is very important to us. This page explains what kind of information we collect and how we use it.\n\n1. Information We Collect\nWe may collect some basic information like:\n\n- Your IP address\n- Browser type\n- The pages you visit\n- Time and date of your visit\n\nWe do not collect personal information like your name, email, or phone number unless you contact us directly.\n\n2. How We Use Your Information\nWe use the collected information to:\n\n- Improve our website\n- Show better job posts\n- Understand what visitors like\n\n{{USE_VARIANT}}\n\n3. Google AdSense and Cookies\nWe show Google AdSense ads on our website. Google uses cookies to show you ads that match your interest.\n\nGoogle may collect data using cookies or web beacons. This helps show ads based on your previous browsing activity.\n\nYou can learn more about how Google uses your data here:\nhttps://policies.google.com/technologies/ads\n\nIf you want, you can turn off personalized ads by visiting:\nhttps://www.google.com/settings/ads\n\n4. Third-Party Links\nSometimes, we may share links to other websites. We are not responsible for the content or privacy practices of those websites.\n\nPlease check their privacy policies before using them.\n\n5. Children’s Privacy\nOur website is not made for children under 13. We do not knowingly collect data from children.\n\n6. Your Consent\nBy using our website, you agree to our Privacy Policy.\n\n7. Updates to This Policy\nWe may change this Privacy Policy at any time. We will post changes on this page, so please check it regularly.\n\nLast Updated: {{DATE}}\n\nContact: {{EMAIL}}`;
+
+    // Small variations so each generated policy feels a bit different
+    const variants = [
+      'We may also use aggregated, non-personally-identifiable information for analytics and to improve user experience.',
+      'We aggregate browsing data to analyse trends and make the site more useful to visitors.',
+      'Collected data helps us fight abuse, fix bugs, and understand traffic patterns to keep the site healthy.'
+    ];
+
+    const el = id => document.getElementById(id);
+
+    // Initialize date input with today's date
+    (function setToday(){
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth()+1).padStart(2,'0');
+      const dd = String(d.getDate()).padStart(2,'0');
+      el('date').value = `${yyyy}-${mm}-${dd}`;
+    })();
+
+    function buildPolicy(site, email, date){
+      const variant = variants[Math.floor(Math.random()*variants.length)];
+      let s = template.replace(/{{SITE}}/g, site || 'YourWebsite.com')
+                      .replace(/{{EMAIL}}/g, email || 'contact@example.com')
+                      .replace(/{{DATE}}/g, date || 'Unknown')
+                      .replace(/{{USE_VARIANT}}/g, variant);
+      return s;
+    }
+
+    el('generate').addEventListener('click', ()=>{
+      const site = el('site').value.trim();
+      const email = el('email').value.trim();
+      const date = el('date').value ? new Date(el('date').value).toLocaleDateString() : new Date().toLocaleDateString();
+
+      if(!site){
+        alert('Please enter your site URL (e.g. codepen.io)');
+        el('site').focus();
+        return;
+      }
+
+      const policy = buildPolicy(site, email || 'contact@'+(site.replace(/https?:\/\//,'').replace(/\/.*/,'')), date);
+      el('output').value = policy;
+      el('preview').innerText = policy; // simple preview
+    });
+
+    el('copy').addEventListener('click', async ()=>{
+      const txt = el('output').value;
+      if(!txt){ alert('Nothing to copy — generate first.'); return; }
+      try{
+        await navigator.clipboard.writeText(txt);
+        alert('Privacy policy copied to clipboard!');
+      }catch(e){
+        // fallback
+        el('output').select();
+        document.execCommand('copy');
+        alert('Copied (fallback).');
+      }
+    });
+
+    el('download').addEventListener('click', ()=>{
+      const txt = el('output').value;
+      if(!txt){ alert('Nothing to download — generate first.'); return; }
+      const blob = new Blob([txt], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'privacy-policy.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    el('clear').addEventListener('click', ()=>{
+      el('output').value = '';
+      el('preview').innerText = '';
+    });
+
+    // allow Ctrl+Enter to generate
+    el('output').addEventListener('keydown', (e)=>{
+      if(e.ctrlKey && e.key === 'Enter') el('generate').click();
+    });
+  </script>
+</body>
+</html>
